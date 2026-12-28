@@ -184,27 +184,12 @@ dialog header .call span{display:none}
  body>.call{right:14px;bottom:calc(12px + env(safe-area-inset-bottom))}
  footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 }
-.careerDownload{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:99px;min-height:42px;border:1px solid #aaa9a1;color:#1b1b19;background:var(--paper);padding:0 16px;font:600 14px Arial,sans-serif;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}
-.careerDownload:hover{background:#ecebe4;border-color:#1b1b19}
-.careerDownload:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.careerDownload small,#desk .careerDownload small{font:600 12px monospace;color:#605f59;letter-spacing:.02em}
-.deskNav .careerDownload{margin-left:auto}
-.deskNav .careerDownload+.call{margin-left:0}
 .deskNav .deskName{margin-right:-.35em}
-.story .careerDownload{margin:0 0 12px;min-height:46px}
+.intro .careerDownload{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;padding:0 17px;min-height:46px;border:1px solid var(--ink);border-radius:99px;background:var(--ink);color:var(--paper);font:600 14px Arial,sans-serif;letter-spacing:-.035em;text-decoration:none;white-space:nowrap}
+.careerDownload small{font:700 11px monospace;letter-spacing:.03em;color:#ff967e}
+.careerDownload:hover{background:#383833}
+.careerDownload:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @media(max-width:720px){
- .deskNav .deskName,.deskNav .longLabel{display:none}
- .deskNav .careerDownload{min-height:40px;font-size:13px;padding:0 11px;gap:5px}
- .deskNav .call{min-height:40px}
+ .deskNav .deskName,.intro .longLabel{display:none}
+ .intro .careerDownload{min-height:44px;margin-top:14px;font-size:13px;padding:0 11px;gap:5px}
 }
-@media(max-width:530px){
- #desk .deskNav .call span,#desk .careerDownload small{display:none}
- #desk .deskNav .call{width:40px;padding:0;flex-shrink:0}
- #desk .deskNav strong{gap:5px;font-size:14px;white-space:nowrap}
- #desk .deskNav{gap:5px}
-}
-@media(max-width:380px){
- #desk .deskNav strong .mark{display:none}
- #desk .deskNav .careerDownload{padding:0 8px}
-}
-@media(max-width:345px){#desk .deskNav strong{display:none}#desk .deskNav .careerDownload{margin:0 auto 0 0}#desk .deskNav .longLabel{display:inline}}
