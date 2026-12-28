@@ -351,21 +351,68 @@ function group(list,sel){return switchButtons(list,sel,'비교 지표').replaceA
 function onSelect(fn,root){$$('[data-metric]',root).forEach(b=>b.onclick=()=>fn(+b.dataset.metric))}
 const desk=$('#desk'), host=$('#sim');
 function clear(){cleanup?.();cleanup=null;host.replaceChildren()}
-function route(){
- const page=location.hash.slice(1);
- clear();
+function overview(root){
+ const short=['네이버 GFA','네이버 검색','카카오모먼트','카카오 키워드']
+ const actions=['매체 열기','엑셀 받기','상점 선택','표에 붙이기']
+ const data=feeds.map(f=>f.sheets[0].rows.find(r=>r[0]===merchants[0]))
+ const total=data.reduce((n,r)=>n+r[2],0)
+ root.innerHTML=`<div class="race">
+ <div class="raceTop"><b>6월 소담리빙 · 광고 매출 집계</b><button id="restartDemo">다시 재생</button></div>
+ <div class="tracks">${['BEFORE','AFTER'].map((name,i)=>`<section class="track"><div class="eyebrow"><span>${name}</span> ${i?'애드디렉터':'엑셀 취합'}</div><div class="big">${i?'1':'16'}<small>번</small></div>
+ <p>${i?'네 상품의 실적을 한 번에 조회':'상품별 4단계를 네 번 반복'}</p>
+ <div class="blocks">${Array.from({length:i?1:16},()=>'<i></i>').join('')}</div>
+ <div class="running"></div>
+ <div class="figures">${short.map((n,j)=>`<div><span>${n}</span><b>—</b></div>`).join('')}</div>
+ <div class="result"></div></section>`).join('')}</div>
+ <div class="raceFoot"><p>체험 예시에서 상점·기간 선택 후 필요한 조작 횟수입니다.<br>재생 속도는 실제 업무 시간과 다릅니다.</p><button class="pill" id="practice">직접 해보기</button></div></div>`
+ const tracks=$$('.track',root)
+ let timer
+ function render(step){
+  tracks.forEach((el,i)=>{
+   const n=i?(step?4:0):Math.floor(step/4)
+   $$('.blocks i',el).forEach((b,j)=>b.classList.toggle('filled',j<step))
+   $('.running',el).textContent=n===4?'집계 완료':i?'통합 조회 준비':short[n]+' · '+actions[step%4]
+   $$('.figures b',el).forEach((b,j)=>b.textContent=j<n?money(data[j][2]):'—')
+   $('.result',el).textContent=n===4?'매출 '+money(total):n+' / 4개 상품'
+  })
+ }
+ function play(){
+  clearInterval(timer)
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){render(16);return}
+  let step=0;render(step)
+  timer=setInterval(()=>{render(++step);if(step===16)clearInterval(timer)},320)
+ }
+ $('#restartDemo').onclick=play
+ $('#practice').onclick=()=>route(true)
+ cleanup=()=>clearInterval(timer);play()
+}
+function route(practice=false){
+ const page=location.hash.slice(1)
+ clear()
  if(!['report','makeshop'].includes(page)){desk.close();return}
- if(dlg.open)dlg.close();
- if(!desk.open)desk.showModal();
- desk.scrollTop=0;
- $$('.sections button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===page));
- const monthly=page==='report';
- $('#heading').textContent=monthly?'엑셀 네 개를 취합하던 일을 한 번의 조회로.':'우리 상점은 같은 업종에서 어느 정도일까?';
- const root=document.createElement('div');host.append(root);
- if(monthly)monthlyDesk(root);else peerReport(root);
+ if(dlg.open)dlg.close()
+ if(!desk.open)desk.showModal()
+ desk.scrollTop=0
+ $$('.sections button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===page))
+ const monthly=page==='report'
+ const live=monthly&&practice===true
+ desk.classList.toggle('live',live)
+ $('#heading').textContent=monthly?live?'직접 두 방식의 시간을 비교해 보세요.':'엑셀 네 개를 모으던 일을 한 번의 조회로.':'우리 상점은 같은 업종에서 어느 정도일까?'
+ const root=document.createElement('div')
+ if(live){
+  const back=document.createElement('button')
+  back.className='backDemo';back.textContent='과정 비교 다시 보기';back.onclick=()=>route();host.append(back)
+ }
+ host.append(root)
+ if(live)monthlyDesk(root);else if(monthly)overview(root);else peerReport(root)
 }
 function leave(){history.replaceState(null,'',location.pathname+location.search);route()}
+desk.addEventListener('click',e=>{
+ if(e.target!==desk)return;
+ const r=desk.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)leave()
+});
 $('#exitDesk').onclick=leave;desk.oncancel=e=>{e.preventDefault();leave()};
-$$('.sections button').forEach(b=>b.onclick=()=>location.hash=b.dataset.page);
+$$('.sections button').forEach(b=>b.onclick=()=>{if(location.hash==='#'+b.dataset.page)route();else location.hash=b.dataset.page});
 window.addEventListener('hashchange',route);route()
 })();

@@ -3,8 +3,8 @@ const groups=[
 ['오늘의집','광고를 누른 고객이 원하던 상품을 만날 수 있도록.','오늘의집 상품광고 베타테스트에서 매체사의 광고 운영을 감독했습니다. 광고에 노출한 상품과 클릭 후 도착하는 페이지가 일치하는지 검수하고, 매체 담당자와 랜딩 운영 기준을 조율했습니다.','47곳 중 약 60%','베타 참여 상점 중 정식 광고주 전환 비율 · 프로젝트 전체 성과',[
 ['운영 QC','제 역할은 매체사의 운영 품질 관리였습니다.','매체사가 광고를 집행하는 동안 저는 참여 상점의 요청이 광고 노출과 랜딩에 제대로 반영됐는지 점검했습니다.'],
 ['랜딩 검수 체험','원피스 한 벌을 소개한 광고라면?','예시 상황입니다. 광고를 클릭한 고객이 어떤 페이지에 도착해야 할까요?']]],
-['NBT 중앙 연동','상점마다 개발해야 한다면, 몇 곳이나 광고를 시작할 수 있을까?','네이버페이 구매 보상형 광고를 집행하려면 상점의 구매·취소·결제 금액을 NBT에 전송해야 했습니다. 상점이 늘 때마다 같은 개발을 반복하는 게 걸림돌이었습니다.','5%','메이크샵 중앙 연동 수수료 합의',[
-['수수료 협상','대행과 연동의 수수료를 구분했습니다.','광고대행 업무와 주문 데이터를 연결하는 호스팅 업무를 나눠 설명했습니다. 다른 플랫폼의 계약 사례를 근거로 NBT와 협상해 연동 수수료 5%에 합의했습니다.'],
+['NBT · 신규 수수료 매출','광고 연동 기능을 추가해 새로운 수수료 매출을 만들었습니다.','쇼핑몰마다 따로 개발하던 구매·취소 정보 전송 기능을 메이크샵에 한 번에 연결했습니다. 입점 상점은 별도 개발 없이 네이버페이 보상형 광고를 시작할 수 있게 됐습니다.','연동 수수료 5%','기존 광고대행 수수료에 더해, 메이크샵이 주문 정보를 연결해 주는 대가로 받는 수수료입니다.',[
+['수수료 협상','새 기능의 가치를 계약 조건에 반영했습니다.','광고대행 업무와 주문 데이터를 연결하는 호스팅 업무를 나눠 설명했습니다. 다른 플랫폼의 계약 사례를 근거로 NBT와 협상해 연동 수수료 5%에 합의했습니다.'],
 ['개발·검수','연동 창구를 메이크샵으로 모았습니다.','상점별 개발 없이 광고에 참여할 수 있도록 구매와 취소 시 필요한 데이터를 정리했습니다. NBT와 API 규격을 협의하고 내부 개발·퍼블리싱 일정을 맞춘 뒤 데이터 전송을 검수했습니다.'],
 ['집행·확장','구매 보상에서 회원가입까지 넓혔습니다.','네이버페이 CPS 광고를 상점 4곳에서 집행했습니다. 이후 네이버웹툰 쿠키오븐과 캐시슬라이드 등으로 지면을 넓히고 회원가입을 기준으로 보상하는 CPA 상품까지 연동 범위를 확장했습니다.']]]]],
 ['광고 플랫폼·서비스 기획',[
@@ -26,8 +26,14 @@ const groups=[
 ]
 const $=s=>document.querySelector(s),dlg=$('dialog'),story=$('.story')
 const order=[4,0,1,2,3]
-const captions=['오늘의집 · 랜딩 검수','애드디렉터','광고센터 리뉴얼','마리앙플러스','약 200곳 · 직접 영업 2곳']
+const captions=['오늘의집 QC · NBT 수수료 매출','애드디렉터','광고센터 리뉴얼','마리앙플러스','약 200곳 · 직접 영업 2곳']
 $('#rows').innerHTML=order.map(i=>`<button class="row" onclick="show(${i})"><span>${groups[i][0]}<small>${captions[i]}</small></span><span class="plus">+</span></button>`).join('')
+const brands=[
+ ['marian.gif','마리앙플러스',0,146],['sky.png','스카이라이프',1,112],['monami.jpg','모나미',2,94],
+ ['canmart.png','캔마트',2,98],['nain.svg','나인',2,58],['dorocy.png','도로시',2,108]
+]
+const logo=([file,name,,width])=>`<img alt="${name}" src="assets/brands/${file}" style="width:${width}px">`
+$('#logos').innerHTML=brands.map(b=>`<button aria-label="${b[1]} 광고 운영 사례" onclick="show(3,${b[2]})">${logo(b)}</button>`).join('')
 function tabs(list,key,fn){return '<div class="tabs">'+list.map(([label],i)=>'<button aria-pressed="'+(key===i)+'" onclick="'+fn+'('+i+')">'+label+'</button>').join('')+'</div>'}
 let current,entry
 function pick(i){show(current,i)}
@@ -47,7 +53,7 @@ if(current===3&&entry===0&&k===1){
 }
 function show(i,j=0){
 current=i;entry=j;$('#category').textContent=groups[i]?.[0]||['About me','경력 요약'][i-5]
-if(i<5){let list=groups[i][1],a=list[j];story.innerHTML=(list.length>1?tabs(list,j,'pick'):'')+'<h2>'+a[1]+'</h2><p>'+a[2]+'</p><div class="proof"><b>'+a[3]+'</b>'+a[4]+'</div><div id="detail"></div>';detail(0);if(i===4)$('.proof').innerHTML='<div class="sales"><span><b>약 3년</b>안정적 운영</span><span><b>약 200곳</b>언론사 관리</span><span><b>2곳</b>직접 영업 확보</span></div>';if(i===1&&j===0)story.insertAdjacentHTML('afterbegin',`<button class="launch" onclick="location.hash='#report'">월간 리포트 체험하기</button><button class="launch" onclick="location.hash='#makeshop'">업종별 평균 비교하기</button>`)}
+if(i<5){let list=groups[i][1],a=list[j];story.innerHTML=(list.length>1?tabs(list,j,'pick'):'')+'<h2>'+a[1]+'</h2><p>'+a[2]+'</p><div class="proof"><b>'+a[3]+'</b>'+a[4]+'</div><div id="detail"></div>';detail(0);if(i===3)story.querySelector('h2').insertAdjacentHTML('beforebegin','<div class="caseBrands">'+brands.filter(b=>b[2]===j).map(logo).join('')+'</div>');if(i===0&&j===1)story.querySelector('.proof').classList.add('fee');if(i===4)$('.proof').innerHTML='<div class="sales"><span><b>약 3년</b>안정적 운영</span><span><b>약 200곳</b>언론사 관리</span><span><b>2곳</b>직접 영업 확보</span></div>';if(i===1&&j===0)story.insertAdjacentHTML('afterbegin',`<button class="launch" onclick="location.hash='#report'">월간 리포트 체험하기</button><button class="launch" onclick="location.hash='#makeshop'">업종별 평균 비교하기</button>`)}
 if(i===5)story.innerHTML='<h2>“그럼, 실제로 누가<br>어떻게 쓰게 되나요?”</h2><p>제휴 미팅에서 좋은 상품을 만나면, 저는 상점과 운영자가 그 상품을 처음 쓰는 날을 상상합니다. 상점마다 개발자가 필요할지, 구매가 취소되면 누가 확인할지, 담당자가 어디에서 결과를 볼지 궁금해집니다.</p><h3>직접 해본 일이라 구체적으로 묻습니다.</h3><p>매체에서는 광고 태그를 붙이고 노출 순서를 정했습니다. 대행사에서는 광고주에게 어제의 매출이 왜 달라졌는지 설명했습니다. 두 자리에 모두 앉아본 경험 덕분에 제휴 조건을 논의할 때도 운영에 드는 시간과 비용을 함께 살핍니다.</p><h3>제가 맡고 싶은 역할</h3><p>새 광고상품의 수익 조건을 협의하고, 개발팀과 출시 기준을 정하고, 운영 현장에서 첫 성과를 확인하는 일까지 책임지고 싶습니다.</p>'
 if(i===6)story.innerHTML='<h2>이경미 · 광고사업 9년</h2>'+[['2020.06 – 2026.03','코리아센터 · 커넥트웨이브 · 링크프라이스','광고사업본부 대리. 합병과 사업부 이관으로 소속이 바뀌며 같은 조직에서 일했습니다. 매체 제휴, 서비스 기획과 운영 정책을 담당했고 2025년 8월부터 퍼포먼스 광고를 직접 운영했습니다.'],['2019.11 – 2020.05','위시드','매체기획팀 대리. 광고 지면의 매입비와 판매 수익을 비교하는 내부 통계 화면을 기획했습니다.'],['2017.01 – 2019.09','에이치엔에스커뮤니케이션','언론사 약 200곳의 광고 지면을 관리하고 동아닷컴·한경닷컴 지면을 직접 영업해 확보했습니다.']].map(([t,n,d])=>'<div class="job"><small>'+t+'</small><strong>'+n+'</strong><p>'+d+'</p></div>').join('')
 let next=order[(order.indexOf(i)+1)%order.length];story.innerHTML+='<div class="flex end"><button onclick="dlg.close()">처음으로</button><button onclick="show('+next+')">'+groups[next][0]+' 보기</button></div>';if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
