@@ -1,0 +1,45 @@
+.launch{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--red);color:#171410;padding:14px 12px;font-weight:700;letter-spacing:-.04em;border-radius:40px;width:100%;margin:12px 0;font-size:16px}
+.launch .mark{color:inherit;width:18px}.launch:hover{background:#161615;color:white}
+body:has(dialog[open]){overflow:hidden}
+#desk{width:100%;padding:0 4vw;font-size:16px;letter-spacing:-.035em;line-height:1.5;animation:none;overflow:auto}
+#desk .wrap{max-width:1190px;margin:auto;padding-bottom:45px}
+.deskNav,.sections,.assignment,.scope,.partTitle,.folderTop,.fileTop,.srcRange,.metrics,.portalTitle,.compareBox,.query,.apiTop,.apiBottom,.flexTools,.customPeer,.graphTop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.deskNav{font-size:21px;padding:12px 0;border-bottom:1px solid #ccc;position:sticky;top:0;background:var(--paper);z-index:5}
+.deskNav strong{display:flex;align-items:center;gap:10px}#exitDesk{font-size:30px;width:44px}
+.sections{justify-content:start;margin-top:22px;gap:18px}.sections button{padding:5px 0;color:#625f59;border-bottom:3px solid transparent;font-weight:600}
+.sections [aria-pressed=true]{color:#151514;border-color:var(--red)}#desk h2{margin:16px 0 28px;font-size:clamp(27px,3vw,44px)}
+#desk small,.smallNote,.fileDetail,.taskNote,.apiBottom,.folderTop,.accounts,.sheetHelp,.sheetFoot,.compareBox span,.apiTop span{font-size:14px;color:#595853;display:block}
+.goal b,.compareBox strong{display:block;font-size:18px}.tinyRed{font-size:13px;font-weight:bold;color:#b73517}
+#desk select,#desk input{background:white;border:1px solid #d7d5cd;padding:9px;border-radius:6px;font:inherit;color:inherit;min-width:0;max-width:100%}
+.sl,.customPeer label{font-size:14px;font-weight:bold;display:grid;gap:5px}.restart{font-size:24px;align-self:end;padding:4px 8px}
+.methodBar,.splitWork,.mediaTabs,.sumBand,.choices{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.methodBar,.choices{margin:18px 0}.methodBar button,.choices button,.mediaTabs button,.fileList button{padding:12px 8px;border:1px solid #cccac2;border-radius:7px;font-weight:600}
+.methodBar button{display:flex;justify-content:space-between;padding:14px 18px;gap:6px;align-items:center}.methodBar time{font:14px monospace}
+.methodBar [aria-pressed=true],.choices [aria-pressed=true],.fileList [aria-pressed=true]{background:#191916;color:white;border-color:#191916}
+.methodBar [aria-pressed=true] time{color:#ff997d}.splitWork{gap:18px;grid-template-columns:46% 1fr}
+.source,.target,.integrated,.graph{background:#fff;padding:22px;min-width:0;border:1px solid #dedcd5;border-radius:12px}
+.partTitle,.apiTop{margin-bottom:14px;font-size:18px}.partTitle span{font-size:14px;color:#a03317}
+.mediaTabs,.choices:has([data-metric]){grid-template-columns:repeat(4,1fr);gap:6px}
+.mediaTabs button,.fileList button{font-size:14px;padding:10px 2px}.mediaTabs [aria-pressed=true],.mediaTabs button:hover,.inputRow.over,.peerRows label:has(:checked){background:#fff0e8;border-color:var(--red)}
+.publisher,.fileList i,.paperFiles span{display:inline-block;font:bold 14px/21px Arial;letter-spacing:0;width:21px;text-align:center;color:white;background:#098548;border-radius:4px;margin-right:5px}
+.kk{background:#fee45b;color:#211b18}
+.welcome,.apiBlank{text-align:center;padding:36px 0}.welcome p,.apiBlank p,.brief p{color:#5a5954}.paperFiles span{width:39px;line-height:50px;font-size:21px}.paperFiles span:first-child{transform:rotate(-12deg)}.paperFiles span:last-child{transform:rotate(12deg)}
+#desk h3{margin:12px 0 6px;font-size:19px}
+.folder,.portal,.excel,.compareBox,.apiBottom{margin-top:16px;padding-top:14px;border-top:1px solid #dad8d1}.folderTop,.apiBottom{display:flex}
+.fileList{display:flex;gap:5px;flex-wrap:wrap}.fileList button{padding:5px 9px;margin-top:6px}
+.portalContent,.metrics,.query,.apiBottom{margin:12px 0}.metrics strong,.sumBand strong,.graphTop strong{display:block;font-size:clamp(16px,1.5vw,24px)}
+.getSheet,.query button,.apiBottom button,.outlineBtn{background:var(--red);border-radius:40px;padding:11px 19px;font-weight:bold;color:#181816;white-space:nowrap}
+.getSheet{margin:12px 12px 6px 0}.disk,.fileTop a{font-size:14px;color:inherit}.portalContent>small{margin-top:6px}
+.workGrid,.xlRow,.dataRows>div,.peerRows label{display:grid;grid-template-columns:1.05fr 1fr 1fr .56fr;align-items:center;gap:6px;width:100%;font-size:14px;padding:9px 0;border-bottom:1px solid #e4e2dd;text-align:center;font-variant-numeric:tabular-nums}
+.workGrid span,.dataRows>div>:first-child{text-align:left}#desk .inputRow input{width:100%;padding:9px 2px;text-align:right}
+.inputRow button:enabled{font-size:13px;color:white;background:#21211e;border-radius:4px;padding:7px 0}
+.inputRow[data-flag=ok] button:disabled{color:#06704c;font-weight:bold}.inputRow[data-flag=review],.sheetFoot,#gap{color:#a33215}
+.sheetFoot,.sheetHelp,.fileDetail,.smallNote,.taskNote{margin-top:10px}.sheetStatus{color:#076d42;margin-right:8px}
+.sumBand{grid-template-columns:1.1fr 1.15fr .75fr;background:#f6f5ef;padding:14px;border-radius:7px;margin-top:16px}
+.xlRow{grid-template-columns:.25fr 1.2fr 1fr 1fr}.xlHead,.workHead,.dataRows>div:first-child{background:#f6f5ef}
+.xlRow[aria-pressed=true],.xlRow:hover{background:#dff5e8}.xlRow{cursor:grab}.fileTop{font-size:14px;margin-bottom:8px}.dragSheet{position:fixed;z-index:10;pointer-events:none;color:white;background:#161615;padding:10px;border-radius:6px}
+.compareBox small{margin-top:6px}.compareBox.ready{border-color:#109663}.compareBox.ready strong{color:#06704c}
+.apiTop{justify-content:start}.dataRows>div{grid-template-columns:1.5fr 1fr 1fr .6fr;padding:14px 8px}.apiBottom button,.outlineBtn{background:#181816;color:white}
+.flexTools{justify-content:start;margin:15px 0}.peerRows{max-height:210px;overflow:auto;background:white}.peerRows label{cursor:pointer;grid-template-columns:35px repeat(4,1fr)}.customPeer{margin:18px 0}.graph svg{max-height:300px;display:block;margin:auto;width:100%;font:11px Arial}.graphTop strong{font-size:28px}
+#desk button:hover:enabled{filter:brightness(.91);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:850px){.splitWork{grid-template-columns:1fr}.assignment,.compareBox,.query,.apiBottom{align-items:stretch;flex-direction:column}.source,.target,.integrated,.graph{padding:13px}.scope{justify-content:start}.methodBar button{display:grid;justify-content:center;font-size:14px;padding:10px 4px}.dataRows>div,.workGrid,.xlRow{font-size:13px;gap:3px}.dataRows>div{padding:10px 0}.dataRows .publisher{display:none}.inputRow button:enabled{font-size:12px}.sumBand{padding:10px 6px;gap:4px}.sumBand strong{font-size:14px}.mediaTabs button{font-size:12px}.publisher{margin-right:2px}.customPeer label{max-width:45%}.sections,.choices{font-size:14px}.launch{font-size:15px}.source,.target,.mediaTabs,.inputRow{scroll-margin-top:78px}.goal b{font-size:17px}.sheetHelp,.welcome p,.brief p{font-size:14px}.dragSheet{font-size:12px}.apiTop{gap:6px;font-size:16px}.apiTop span{font-size:12px}}
