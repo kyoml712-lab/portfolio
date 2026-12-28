@@ -43,3 +43,27 @@ body:has(dialog[open]){overflow:hidden}
 .flexTools{justify-content:start;margin:15px 0}.peerRows{max-height:210px;overflow:auto;background:white}.peerRows label{cursor:pointer;grid-template-columns:35px repeat(4,1fr)}.customPeer{margin:18px 0}.graph svg{max-height:300px;display:block;margin:auto;width:100%;font:11px Arial}.graphTop strong{font-size:28px}
 #desk button:hover:enabled{filter:brightness(.91);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:850px){.splitWork{grid-template-columns:1fr}.assignment,.compareBox,.query,.apiBottom{align-items:stretch;flex-direction:column}.source,.target,.integrated,.graph{padding:13px}.scope{justify-content:start}.methodBar button{display:grid;justify-content:center;font-size:14px;padding:10px 4px}.dataRows>div,.workGrid,.xlRow{font-size:13px;gap:3px}.dataRows>div{padding:10px 0}.dataRows .publisher{display:none}.inputRow button:enabled{font-size:12px}.sumBand{padding:10px 6px;gap:4px}.sumBand strong{font-size:14px}.mediaTabs button{font-size:12px}.publisher{margin-right:2px}.customPeer label{max-width:45%}.sections,.choices{font-size:14px}.launch{font-size:15px}.source,.target,.mediaTabs,.inputRow{scroll-margin-top:78px}.goal b{font-size:17px}.sheetHelp,.welcome p,.brief p{font-size:14px}.dragSheet{font-size:12px}.apiTop{gap:6px;font-size:16px}.apiTop span{font-size:12px}}
+#rows .row{padding:clamp(9px,1.45vh,22px) 0}
+.row small{display:block;font:400 14px/1.5 Arial,sans-serif;margin-top:3px;color:#625f59;letter-spacing:-.03em}
+.sales{display:flex;justify-content:space-between;text-align:center;gap:7px}
+.sales span{flex:1;font-size:clamp(13px,1.1vw,16px)}
+.sales span+span{border-left:1px solid #17141055}
+.sales span b{font-size:clamp(21px,2.7vw,39px)}
+.budget,#answer:not(:empty){background:#eeece5;padding:20px;margin-top:16px;border-radius:10px}
+.budget input{display:block;accent-color:#d13815;width:100%;margin:18px 0}
+.budget output{font-weight:600}
+.methodBar{position:sticky;top:69px;z-index:3;background:var(--paper);padding:9px 0; margin:12px 0}
+.methodBar button{background:#fff;text-align:left;padding:12px 18px;font-size:16px}
+.methodBar button>span:first-child b{font:700 13px/1.6 monospace;display:block;letter-spacing:.07em}
+.methodBar button[aria-pressed=true]{background:#191916;color:#fff}
+.methodBar button[aria-pressed=true][data-id="1"]{background:var(--red);color:#161512;border-color:var(--red)}
+.methodBar .ticker{display:flex;gap:10px;align-items:center}
+.methodBar .ticker time{font:700 clamp(28px,2.6vw,44px)/1.2 Arial;font-variant-numeric:tabular-nums;letter-spacing:-.04em;color:inherit}
+.methodBar .ticker em{font:600 13px Arial;white-space:nowrap}
+.methodBar [aria-pressed=true] b,.methodBar [aria-pressed=true] .ticker em{color:#ff997d}
+.methodBar [data-id="1"][aria-pressed=true] :is(b,.ticker em){color:#161512}
+.compareBox.ready strong{font-size:24px;color:#131311}
+.compareBox.ready span{font-size:18px;color:#151513}
+#desk .source,#desk .target,#desk .inputRow,#desk .mediaTabs{scroll-margin-top:185px}
+@media(max-width:1050px){.methodBar .ticker{flex-direction:column-reverse;gap:3px}.methodBar button{padding:10px}}
+@media(max-width:720px){.methodBar{top:69px;gap:6px}.methodBar button{display:flex;flex-direction:column;align-items:start;justify-content:space-between;text-align:left;font-size:13px;padding:9px;gap:6px}.methodBar .ticker{flex-direction:row;gap:6px;flex-wrap:wrap-reverse}.methodBar .ticker time{font-size:clamp(21px,6.4vw,30px)}.methodBar .ticker em{font-size:12px}.methodBar button>span:first-child b{font-size:12px}#desk .inputRow,#desk .mediaTabs{scroll-margin-top:225px}.story .proof:has(.sales){padding:20px 5px}}

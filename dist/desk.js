@@ -72,15 +72,21 @@ function monthlyDesk(root){
  const client=()=>merchants[targetAccount];
  const actual=(i)=>feeds[i].sheets[targetPeriod].rows.find(x=>x[0]===client()).slice(1);
  const sum=rows=>rows.reduce(([a,b],r)=>[a+Number(r[0]),b+Number(r[1])],[0,0]);
- const displayTime=t=>t<1000?'1초 미만':(t/1000).toFixed(1)+'초';
+ const displayTime=t=>(t/1000).toFixed(1)+'초';
+ const pad=n=>String(n).padStart(2,'0');
+ const stamp=t=>pad(Math.floor(t/60000))+':'+pad(Math.floor(t/1000)%60)+'.'+Math.floor(t/100)%10;
  function elapsed(i){return s.times[i]+(s.view===i&&s.started!==null?performance.now()-s.started:0)}
  function pause(){if(s.started!==null){s.times[s.view]=elapsed(s.view);s.started=null}}
  function start(){if(s.started===null&&!s.finished[s.view]&&!document.hidden)s.started=performance.now()}
- function visibility(){if(document.hidden)pause();else if(!s.finished[s.view]&&s.times[s.view]>0)start()}
+ function visibility(){if(document.hidden)pause();else start()}
  function clock(){
   for(let i=0;i<2;i++){
    const el=$('[data-clock="'+i+'"]',root);
-   if(el)el.textContent=s.finished[i]?displayTime(s.times[i]):elapsed(i)?(elapsed(i)/1000).toFixed(1)+'초':'—';
+   if(!el)continue;
+   el.textContent=stamp(elapsed(i));
+   const status=s.finished[i]?'완료':i===s.view&&s.started!==null?'측정 중':s.times[i]?'일시 정지':'대기';
+   const label=el.parentElement.querySelector('em');
+   if(label.textContent!==status)label.textContent=status;
   }
  }
  function end(i){pause();s.finished[i]=true}
@@ -97,7 +103,7 @@ function monthlyDesk(root){
    <div class="scope">${pick('client','상점',merchants,targetAccount)}${pick('period','기간',['6월','5월'],targetPeriod)}
    <button class="restart" data-op="reset" aria-label="이 작업 초기화" title="이 작업 초기화">${icon('refresh',17)}</button></div>
    </div>
-   <div class="methodBar">${['기존 방식 · 매체별 엑셀 취합','이경미 기획 · 자동 조회'].map((t,i)=>`<button data-op="method" data-id="${i}" aria-pressed="${i===s.view}"><span>${t}</span><time data-clock="${i}">—</time></button>`).join('')}</div>`;
+   <div class="methodBar">${['매체별 엑셀 취합','이경미 기획 · 자동 조회'].map((t,i)=>`<button data-op="method" data-id="${i}" aria-pressed="${i===s.view}"><span><b>${i?"AFTER":"BEFORE"}</b>${t}</span><span class="ticker"><em></em><time data-clock="${i}">00:00.0</time></span></button>`).join('')}</div>`;
  }
  function portals(){
   return `<div class="mediaTabs" role="group" aria-label="매체 관리자">${feeds.map((f,i)=>`<button data-op="media" data-id="${i}" aria-label="${f.name} 관리자" aria-pressed="${s.provider===i&&!s.open}">${badgeIcon(i)}<span>${['GFA','검색광고','모먼트','키워드'][i]}</span></button>`).join('')}</div>`;
@@ -157,7 +163,7 @@ function monthlyDesk(root){
  function comparison(){
   const ready=s.finished[0]&&s.finished[1];
   return `<div class="compareBox ${ready?'ready':''}"><div>
-   <strong>${ready?'두 보고서의 광고비와 매출이 일치합니다.':s.finished[0]?'이제 같은 상점을 애드디렉터에서 조회해 보세요.':s.api?'같은 실적을 직접 모아 차이를 비교해 보세요.':'두 방식은 같은 상점, 같은 달의 자료를 씁니다.'}</strong>
+   <strong>${ready?'두 방식의 합계 일치 · 시간 차이 '+displayTime(Math.abs(s.times[0]-s.times[1])):s.finished[0]?'이제 같은 상점을 애드디렉터에서 조회해 보세요.':s.api?'같은 실적을 직접 모아 차이를 비교해 보세요.':'두 방식은 같은 상점, 같은 달의 자료를 씁니다.'}</strong>
    <span>${ready?`직접 취합　엑셀 ${s.downloads}회 · ${displayTime(s.times[0])}<br>통합 조회　엑셀 0회 · ${displayTime(s.times[1])}`:'방식을 바꿔도 취합표는 남습니다. 각 방식으로 작업한 시간을 따로 잽니다.'}</span>
    <small>표시된 시간은 이 화면에서 직접 체험한 기록입니다.</small>
    </div><button class="outlineBtn" data-op="method" data-id="${1-s.view}">${s.view?'수작업으로 비교':'자동 수집으로 비교'}</button></div>`;
@@ -196,7 +202,7 @@ function monthlyDesk(root){
  function switchMode(i){
   if(s.view===i)return;
   pause();s.view=i;
-  if(s.times[i]||i===1)start();
+  start();
   draw();$('.methodBar',root).scrollIntoView({block:'nearest'});
  }
  root.onclick=async e=>{
@@ -204,7 +210,7 @@ function monthlyDesk(root){
   const op=el.dataset.op,i=+el.dataset.id;
   const current=++loadId;
   if(op==='method'){switchMode(i);return}
-  if(op==='reset'){pause();init(true);draw();return}
+  if(op==='reset'){pause();init(true);start();draw();return}
   if(op==='save'){
    const raw=feeds.map((x,j)=>[x.name,...actual(j)]);
    systemFile('통합실적_'+client()+'_'+month()+'월.csv',[['매체','광고비','매출'],...raw,['합계',...sum(raw.map(r=>r.slice(1)))]].map(a=>a.join(',')).join('\r\n'),'text/csv;charset=utf-8');return;
@@ -231,7 +237,7 @@ function monthlyDesk(root){
   if(target.id==='period'||target.id==='client'){
    const mode=s.view;pause();
    if(target.id==='period')targetPeriod=+target.value;else targetAccount=+target.value;
-   init();s.view=mode;if(s.times[mode]||mode)start();draw();
+   init();s.view=mode;start();draw();
   }
  };
  root.oninput=e=>{
@@ -287,8 +293,8 @@ function monthlyDesk(root){
  };
  root.onpointercancel=root.onlostpointercapture=release;
 
- init();if(s.times[s.view]>0)start();draw();
- clockId=setInterval(clock,250);document.addEventListener('visibilitychange',visibility);
+ init();start();draw();
+ clockId=setInterval(clock,100);document.addEventListener('visibilitychange',visibility);
  cleanup=()=>{pause();clearInterval(clockId);document.removeEventListener('visibilitychange',visibility);++loadId;release();root.onpointerdown=root.onpointerup=root.onpointermove=root.onpointercancel=root.onlostpointercapture=null};
 }
 
